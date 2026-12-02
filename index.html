@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamir Francia — Full-Stack Developer (Laravel &amp; WordPress)</title>
+  <meta name="description" content="Jamir Francia is a full-stack developer in Italy who builds CRMs, inventory and sales systems and headless WordPress stores with Laravel and WordPress. Open to full-time roles and freelance projects.">
+  <meta property="og:title" content="Jamir Francia — Full-Stack Developer">
+  <meta property="og:description" content="CRMs, inventory and sales systems and headless WordPress stores, built with Laravel and WordPress.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jamirfrancia98.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231A2440'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23F3E35A' text-anchor='middle'%3EJF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F2F4EF;
+      --paper-raised: #FAFBF8;
+      --ink: #1A2440;
+      --ink-soft: #4E5870;
+      --rule: #CBD2C8;
+      --highlighter: #F3E35A;
+
+      --font: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --measure: 66ch;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Header */
+    .site-header { padding-top: 1.5rem; }
+    .site-header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .site-header .handle { font-weight: 600; text-decoration: none; }
+    .site-header nav ul { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .site-header nav a { color: var(--ink-soft); }
+    .site-header nav a:hover { color: var(--ink); }
+
+    /* Hero: name + the record */
+    .hero { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem); }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .name {
+      font-size: clamp(3.25rem, 10.5vw, 8rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+    }
+    .name span { display: block; }
+    .role {
+      margin-top: 1.75rem;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    .pitch {
+      margin-top: 1rem;
+      max-width: 34ch;
+      font-size: clamp(1.125rem, 1.8vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+    .actions { margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .button {
+      display: inline-block;
+      padding: 0.7rem 1.15rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .button.primary { background: var(--ink); color: var(--paper); }
+    .button:hover { background: var(--ink); color: var(--paper); }
+    .button.primary:hover { background: transparent; color: var(--ink); }
+
+    /* The record card */
+    .record {
+      background: var(--paper-raised);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 1.5rem 1.5rem 1.25rem;
+    }
+    .record h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .fields { display: grid; grid-template-columns: max-content 1fr; }
+    .fields dt, .fields dd { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+    .fields dt { color: var(--ink-soft); padding-right: 1.25rem; }
+    .fields dd { font-weight: 500; }
+
+    .mark {
+      background-image: linear-gradient(var(--highlighter), var(--highlighter));
+      background-repeat: no-repeat;
+      background-position: 0 85%;
+      background-size: 100% 0.9em;
+      padding: 0 0.15em;
+      margin: 0 -0.15em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mark { animation: highlight 900ms cubic-bezier(.6,.05,.3,1) 500ms both; }
+      @keyframes highlight { from { background-size: 0% 0.9em; } to { background-size: 100% 0.9em; } }
+    }
+
+    .activity h3 { margin-top: 1.4rem; font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+    .timeline { margin-top: 0.75rem; position: relative; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px; top: 0.6rem; bottom: 0.6rem;
+      width: 1.5px;
+      background: var(--rule);
+    }
+    .timeline li { position: relative; padding: 0 0 0.85rem 1.5rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.5rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--paper-raised);
+      border: 1.5px solid var(--ink);
+    }
+    .timeline li:first-child::before { background: var(--ink); }
+    .timeline time { display: block; font-size: 0.875rem; color: var(--ink-soft); }
+    .timeline p { font-size: 0.95rem; line-height: 1.4; }
+
+    /* Sections */
+    section.block { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1.5px solid var(--ink); }
+    .block-title {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    .block-intro { margin-top: 0.75rem; max-width: var(--measure); color: var(--ink-soft); }
+
+    /* Projects as register entries */
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: 1.5rem clamp(2rem, 5vw, 4rem);
+      padding: clamp(2rem, 4vw, 3rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .project:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .project-meta { display: grid; gap: 0.9rem; align-content: start; font-size: 0.95rem; }
+    .project-meta dt { color: var(--ink-soft); }
+    .project-meta dd { font-weight: 500; }
+    .project h3 {
+      font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    .project .what { margin-top: 0.4rem; font-size: 1.2rem; font-weight: 500; }
+    .project .summary { margin-top: 1rem; max-width: var(--measure); color: var(--ink-soft); }
+    .highlights { margin-top: 1.25rem; max-width: var(--measure); display: grid; gap: 0.55rem; }
+    .highlights li { padding-left: 1.4rem; position: relative; }
+    .highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.68em;
+      width: 0.7rem; height: 1.5px;
+      background: var(--ink);
+    }
+    .project .links { margin-top: 1.5rem; display: flex; gap: 1.25rem; flex-wrap: wrap; font-weight: 600; }
+    .project .next { margin-top: 1rem; font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* How I work */
+    .principles {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem clamp(1.5rem, 4vw, 3rem);
+    }
+    .principles h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    .principles p { margin-top: 0.5rem; color: var(--ink-soft); }
+
+    /* Tools */
+    .tools { margin-top: 2.25rem; display: grid; grid-template-columns: max-content 1fr; max-width: 52rem; }
+    .tools dt, .tools dd { padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+    .tools dt { font-weight: 600; padding-right: 2.5rem; }
+    .tools dd { color: var(--ink-soft); }
+
+    /* Contact */
+    .contact .email {
+      display: inline-block;
+      margin-top: 1.75rem;
+      font-size: clamp(1.6rem, 5.2vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      word-break: break-word;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+    .contact .email:hover { text-decoration-thickness: 4px; }
+    .contact .other { margin-top: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 600; }
+
+    footer { padding: 2rem 0 3rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* Narrow screens */
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; }
+      .project-meta { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); order: 2; }
+      .principles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .tools, .fields { grid-template-columns: 1fr; }
+      .tools dt, .fields dt { border-bottom: 0; padding-bottom: 0; }
+      .tools dd, .fields dd { padding-top: 0.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="handle" href="#top">Jamir Francia</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#how-i-work">How I work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <div>
+        <h1 class="name" id="name"><span>Jamir</span><span>Francia</span></h1>
+        <p class="role">Full-stack developer working in Laravel and WordPress</p>
+        <p class="pitch">I build the software small businesses run on: CRMs, inventory and sales systems, and online stores.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:franciajamir@gmail.com">Email me</a>
+          <a class="button" href="https://www.linkedin.com/in/jamir-francia-1885b91b5/">LinkedIn</a>
+          <a class="button" href="https://github.com/JamirFrancia98">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="record" aria-labelledby="record-title">
+        <h2 id="record-title">Developer record</h2>
+        <dl class="fields">
+          <dt>Status</dt>
+          <dd><span class="mark">Open to full-time roles and freelance projects</span></dd>
+          <dt>Based in</dt>
+          <dd>Italy</dd>
+          <dt>Languages</dt>
+          <dd>Spanish, Italian, English</dd>
+          <dt>Works with</dt>
+          <dd>Laravel, Filament, WordPress, WooCommerce</dd>
+        </dl>
+        <div class="activity">
+          <h3>Recent activity</h3>
+          <ul class="timeline">
+            <li><time datetime="2026-12-02">2 Dec 2026</time><p>Shipped a REST API for product reviews in WP Headless</p></li>
+            <li><time datetime="2026-11-18">18 Nov 2026</time><p>MiniCRM: team management, Italian and English per user, GDPR export and erasure</p></li>
+            <li><time datetime="2026-11-17">17 Nov 2026</time><p>MiniCRM: activity timeline and a dashboard with KPIs and charts</p></li>
+            <li><time datetime="2026-11-13">13 Nov 2026</time><p>Started MiniCRM, with tests and CI set up in the first sprint</p></li>
+            <li><time datetime="2026-08-21">21 Aug 2026</time><p>Started WP Headless, a headless WooCommerce store</p></li>
+            <li><time datetime="2026-02-09">9 Feb 2026</time><p>Started AD Registros, inventory and sales for an iPhone reseller</p></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="block-title" id="projects-title">Projects</h2>
+      <p class="block-intro">Three business applications, each with its code public on GitHub.</p>
+
+      <article class="project" aria-labelledby="p-minicrm">
+        <dl class="project-meta">
+          <div><dt>Started</dt><dd>November 2026</dd></div>
+          <div><dt>Stack</dt><dd>Laravel 13, Filament 5, MySQL, Pest, Larastan</dd></div>
+          <div><dt>Status</dt><dd>Next: screenshots and a public demo</dd></div>
+        </dl>
+        <div>
+          <h3 id="p-minicrm">MiniCRM</h3>
+          <p class="what">A CRM for small Italian sales teams.</p>
+          <p class="summary">Companies move through a lifecycle, from lead to customer, and every change lands on an automatic timeline. Administrators manage the team, each person chooses Italian or English, and a contact’s data can be exported or anonymised on request, as GDPR requires.</p>
+          <ul class="highlights">
+            <li>130 automated tests, run by GitHub Actions on PHP 8.3 and 8.4</li>
+            <li>Partita IVA and Codice Fiscale validated with their official check-digit algorithms</li>
+            <li>The timeline stores facts, not sentences, so each person reads it in their own language</li>
+          </ul>
+          <p class="links"><a href="https://github.com/JamirFrancia98/minicrm-laravel">Code on GitHub</a></p>
+          <p class="next">The first of three: SalesFlow CRM and BusinessHub SaaS come next.</p>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="p-wp">
+        <dl class="project-meta">
+          <div><dt>Started</dt><dd>August 2026</dd></div>
+          <div><dt>Stack</dt><dd>WordPress, WooCommerce, PHP 8.4, MariaDB, DDEV</dd></div>
+          <div><dt>Status</dt><dd>Next: the Next.js storefront</dd></div>
+        </dl>
+        <div>
+          <h3 id="p-wp">WP Headless</h3>
+          <p class="what">A headless WooCommerce store.</p>
+          <p class="summary">WordPress and WooCommerce keep managing the catalogue and orders, and a separate Next.js storefront will read everything through APIs. The first piece is done: a product-reviews plugin with its own REST API.</p>
+          <ul class="highlights">
+            <li>Reviews live in their own table, and the database itself allows one review per user and product</li>
+            <li>Every query goes through <code>$wpdb-&gt;prepare()</code>, and public responses never include email addresses</li>
+            <li>Clear errors for the frontend: 401, 404, 409 and 422, each where it belongs</li>
+          </ul>
+          <p class="links"><a href="https://github.com/JamirFrancia98/wp-headless-portfolio">Code on GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="p-ad">
+        <dl class="project-meta">
+          <div><dt>Started</dt><dd>February 2026</dd></div>
+          <div><dt>Stack</dt><dd>Laravel 12, Filament 3, Tailwind CSS, Chart.js</dd></div>
+          <div><dt>Built with</dt><dd>Danny Olivera</dd></div>
+        </dl>
+        <div>
+          <h3 id="p-ad">AD Registros</h3>
+          <p class="what">Inventory and sales for an iPhone resale business.</p>
+          <p class="summary">Every phone is tracked by its IMEI, from the supplier who sold it to the customer who bought it. A sale can include accessories and services, and a dashboard shows revenue, profit, margin and the best-selling models for the last 7, 30, 90 or 180 days.</p>
+          <ul class="highlights">
+            <li>Unique constraints stop the same IMEI from being registered twice or the same phone from being sold twice</li>
+            <li>A Filament admin panel alongside custom Blade screens with Chart.js</li>
+            <li>Login on every screen, with regression tests for the sales flow</li>
+          </ul>
+          <p class="links"><a href="https://github.com/JamirFrancia98/ad-registros-laravel">Code on GitHub</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="how-i-work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 class="block-title" id="work-title">How I work</h2>
+      <div class="principles">
+        <div>
+          <h3>Model the business first</h3>
+          <p>In MiniCRM, “customer” is a stage in a company’s life, not a separate table. Getting the model right early keeps the reports honest later.</p>
+        </div>
+        <div>
+          <h3>Test the rules that matter</h3>
+          <p>Business rules such as tax-code checks live in plain PHP with fast unit tests, and CI runs the whole suite on every pull request.</p>
+        </div>
+        <div>
+          <h3>Keep less personal data</h3>
+          <p>Audit trails record which fields changed, never their values. Erasing a contact removes the person and keeps the statistics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="tools-title">
+    <div class="wrap">
+      <h2 class="block-title" id="tools-title">Tools</h2>
+      <dl class="tools">
+        <dt>Backend</dt><dd>PHP, Laravel, Filament, Livewire, WordPress, WooCommerce, REST APIs</dd>
+        <dt>Frontend</dt><dd>Blade, Tailwind CSS, JavaScript, Vite, Chart.js</dd>
+        <dt>Data</dt><dd>MySQL, MariaDB, SQLite</dd>
+        <dt>Quality</dt><dd>Pest, PHPUnit, Larastan, Laravel Pint, GitHub Actions</dd>
+        <dt>Environment</dt><dd>Git, Docker, DDEV</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="block-title" id="contact-title">Contact</h2>
+      <p class="block-intro">Hiring, or need a web application for your business? Write to me in English, Italian or Spanish.</p>
+      <a class="email" href="mailto:franciajamir@gmail.com">franciajamir@gmail.com</a>
+      <p class="other">
+        <a href="https://www.linkedin.com/in/jamir-francia-1885b91b5/">LinkedIn</a>
+        <a href="https://github.com/JamirFrancia98">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jamir Francia</div>
+</footer>
+
+</body>
+</html>
